@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">30 Days Of 3D Printing</string>
+
+    <string name="title_day_1">Designing cavity</string>
+    <string name="time_day_1">time_medium</string>
+    <string name="desc_day_1">Design cavity in Fusion360 for my Victorinox scales project.</string>
+
+    <string name="title_day_2">Slicing and printing</string>
+    <string name="time_day_2">time_short</string>
+    <string name="desc_day_2">Generate STL in Fusion, put it into slicer (Bambu Studio) and print on P1S.</string>
+
+    <string name="title_day_3">Check for improvements</string>
+    <string name="time_day_3">time_medium</string>
+    <string name="desc_day_3">Create text document for reporting progress of the project. Check if the scales fit with the knife and with the insert. Write down possible improvements.</string>
+
+    <string name="title_day_4">Reclaim PET-G CF filament</string>
+    <string name="time_day_4">time_long</string>
+    <string name="desc_day_4">Arrive to AGH University and meet with PhD Kozien to reclaim the filament.</string>
+
+    <string name="title_day_5">Model adjustments</string>
+    <string name="time_day_5">time_short</string>
+    <string name="desc_day_5">Adjust the model with proposed improvements</string>
+
+    <string name="title_day_6">Slicing and printing</string>
+    <string name="time_day_6">time_short</string>
+    <string name="desc_day_6">Export STL from Fusion and slice it in Bambu Studio. Send print job to P1S. Print with PLA.</string>
+
+    <string name="title_day_7">Drying filament</string>
+    <string name="time_day_7">time_short</string>
+    <string name="desc_day_7">Setup the drying station. Put PET-G CF to drying. Check the drying option on AMS. Check the moisture level in AMS and silica balls color.</string>
+
+    <string name="title_day_8">Printing with PET-G CF</string>
+    <string name="time_day_8">time_medium</string>
+    <string name="desc_day_8">Search for slicer settings for Print-Me PET-G CF. Load filament to AMS. Test print the scales.</string>
+
+    <string name="title_day_9">Quality control</string>
+    <string name="time_day_9">time_medium</string>
+    <string name="desc_day_9">Check if CF scales  fit with the knife and the insert. Compare two prints (PLA and PET-G CF). Write down improvements.</string>
+
+    <string name="title_day_10">Adjusting model</string>
+    <string name="time_day_10">time_short</string>
+    <string name="desc_day_10">Adjust the model in Fusion360 according to notes.</string>
+
+    <string name="title_day_11">Weighing and scaling</string>
+    <string name="time_day_11">time_short</string>
+    <string name="desc_day_11">Weigh the scales and calculate the cost of a raw material.</string>
+
+    <string name="title_day_12">Search suppliers</string>
+    <string name="time_day_12">time_medium</string>
+    <string name="desc_day_12">Find technical drawing of the insert and send emails to suppliers asking for laser cutting price and optional surface finish.</string>
+
+    <string name="title_day_13"></string>
+    <string name="time_day_13"></string>
+    <string name="desc_day_13"></string>
+
+    <string name="title_day_14"></string>
+    <string name="time_day_14"></string>
+    <string name="desc_day_14"></string>
+
+    <string name="title_day_15"></string>
+    <string name="time_day_15"></string>
+    <string name="desc_day_15"></string>
+
+    <string name="title_day_16"></string>
+    <string name="time_day_16"></string>
+    <string name="desc_day_16"></string>
+
+    <string name="title_day_17"></string>
+    <string name="time_day_17"></string>
+    <string name="desc_day_17"></string>
+
+    <string name="title_day_18"></string>
+    <string name="time_day_18"></string>
+    <string name="desc_day_18"></string>
+
+    <string name="title_day_19"></string>
+    <string name="time_day_19"></string>
+    <string name="desc_day_19"></string>
+
+    <string name="title_day_20"></string>
+    <string name="time_day_20"></string>
+    <string name="desc_day_20"></string>
+
+    <string name="title_day_21"></string>
+    <string name="time_day_21"></string>
+    <string name="desc_day_21"></string>
+
+    <string name="title_day_22"></string>
+    <string name="time_day_22"></string>
+    <string name="desc_day_22"></string>
+
+    <string name="title_day_23"></string>
+    <string name="time_day_23"></string>
+    <string name="desc_day_23"></string>
+
+    <string name="title_day_24"></string>
+    <string name="time_day_24"></string>
+    <string name="desc_day_24"></string>
+
+    <string name="title_day_25"></string>
+    <string name="time_day_25"></string>
+    <string name="desc_day_25"></string>
+
+    <string name="title_day_26"></string>
+    <string name="time_day_26"></string>
+    <string name="desc_day_26"></string>
+
+    <string name="title_day_27"></string>
+    <string name="time_day_27"></string>
+    <string name="desc_day_27"></string>
+
+    <string name="title_day_28"></string>
+    <string name="time_day_28"></string>
+    <string name="desc_day_28"></string>
+
+    <string name="title_day_29"></string>
+    <string name="time_day_29"></string>
+    <string name="desc_day_29"></string>
+
+    <string name="title_day_30"></string>
+    <string name="time_day_30"></string>
+    <string name="desc_day_30"></string>
+    <string name="expand_button_descrition">expand descrition</string>
+
+</resources>

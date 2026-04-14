@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_small">4.dp</dimen>
+    <dimen name="padding_medium">8.dp</dimen>
+    <dimen name="padding_large">16.dp</dimen>
+
+    <!-- Image dimensions -->
+    <dimen name="image_height">255.dp</dimen>
+    <dimen name="image_width">340.dp</dimen>
+</resources>
