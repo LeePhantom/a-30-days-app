@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -142,20 +143,27 @@ fun DayDescription(dayDescRes: Int) {
 
 @Composable
 fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
-    Image(
-        painter = painterResource(imageRes),
-        contentDescription = null,
+    Box(
         modifier = Modifier
-            .height(dimensionResource(R.dimen.image_height))
-            .background(Color.Red)
+            .clip(MaterialTheme.shapes.medium)
             .border(
-                BorderStroke(dimensionResource(R.dimen.padding_small), Color.Gray),
+                BorderStroke(dimensionResource(R.dimen.padding_extra_small), Color.Gray),
                 MaterialTheme.shapes.small
             )
-            .padding(dimensionResource(R.dimen.padding_small))
-            .clip(MaterialTheme.shapes.small),
-        contentScale = ContentScale.Crop
-    )
+            .padding(dimensionResource(R.dimen.padding_extra_small))
+            .background(Color.Gray),
+    ) {
+        Image(
+            painter = painterResource(imageRes),
+            contentDescription = null,
+            modifier = Modifier
+                .height(dimensionResource(R.dimen.image_height))
+                .clip(MaterialTheme.shapes.small),
+
+
+            contentScale = ContentScale.Crop
+        )
+    }
 }
 
 @Preview (showBackground = true)
