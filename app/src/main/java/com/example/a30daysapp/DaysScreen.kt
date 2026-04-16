@@ -1,7 +1,12 @@
 package com.example.a30daysapp
 
 import android.media.Image
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -32,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -60,6 +68,7 @@ fun DaysDisplayed(days: List<Day>, innerPadding: PaddingValues) {
 @Composable
 fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
     var expanded by remember { mutableStateOf(false) }
+    val density = LocalDensity.current
 
     Card(
         shape = MaterialTheme.shapes.medium,
@@ -73,9 +82,12 @@ fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.padding_large))
         ) {
-            DayTitle(day, dayNumber, expanded, onClick = { expanded = !expanded })
+            DayTitleRow(day, dayNumber, expanded, onClick = { expanded = !expanded })
 
-            if (expanded) {
+            AnimatedVisibility (
+                visible = expanded,
+                enter = slideInVertically { with(density) { -40.dp.roundToPx() } }
+            ) {
                 DayDescription(day.descRes)
             }
             DayImage(day.imageRes)
@@ -84,7 +96,7 @@ fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun DayTitle(
+fun DayTitleRow(
     day: Day,
     dayNumber: Int,
     expanded: Boolean,
@@ -135,9 +147,14 @@ fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
         contentDescription = null,
         modifier = Modifier
             .height(dimensionResource(R.dimen.image_height))
+            .background(Color.Red)
+            .border(
+                BorderStroke(dimensionResource(R.dimen.padding_small), Color.Gray),
+                MaterialTheme.shapes.small
+            )
+            .padding(dimensionResource(R.dimen.padding_small))
             .clip(MaterialTheme.shapes.small),
         contentScale = ContentScale.Crop
-
     )
 }
 
