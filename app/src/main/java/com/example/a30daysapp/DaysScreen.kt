@@ -59,6 +59,7 @@ fun DaysDisplayed(days: List<Day>, innerPadding: PaddingValues) {
 
 @Composable
 fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
 
     Card(
         shape = MaterialTheme.shapes.medium,
@@ -72,31 +73,35 @@ fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.padding_large))
         ) {
-            DayTitle(day, dayNumber)
+            DayTitle(day, dayNumber, expanded, onClick = { expanded = !expanded })
+
+            if (expanded) {
+                DayDescription(day.descRes)
+            }
             DayImage(day.imageRes)
         }
     }
 }
 
 @Composable
-fun DayTitle(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
-    var expanded by remember { mutableStateOf(false) }
-    Row() {
+fun DayTitle(
+    day: Day,
+    dayNumber: Int,
+    expanded: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Text(
             text = "Day ${dayNumber.toString()} - ${stringResource(day.titleRes)}",
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Start,
-            modifier = Modifier
-                .padding(bottom = dimensionResource(R.dimen.padding_small))
-
         )
         Spacer(modifier = Modifier.weight(1f))
-        DayItemButton(day.descRes, expanded, onClick = { expanded != expanded })
-    }
-    if (expanded) {
-        Text(
-            text = stringResource(day.descRes)
-        )
+        DayItemButton(day.descRes, expanded, onClick = onClick)
     }
 }
 
@@ -111,6 +116,16 @@ fun DayItemButton(dayDescRes: Int, expanded: Boolean, onClick: () -> Unit, modif
             contentDescription = stringResource(R.string.expand_button_descrition)
         )
     }
+}
+
+@Composable
+fun DayDescription(dayDescRes: Int) {
+    Text(
+        text = stringResource(dayDescRes),
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier
+            .padding(bottom = dimensionResource(R.dimen.padding_medium))
+    )
 }
 
 @Composable
