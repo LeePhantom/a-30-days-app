@@ -145,22 +145,17 @@ fun DayDescription(dayDescRes: Int) {
 fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier
-            .clip(MaterialTheme.shapes.medium)
             .border(
-                BorderStroke(dimensionResource(R.dimen.padding_extra_small), Color.Gray),
+                BorderStroke(dimensionResource(R.dimen.padding_extra_small), Color.Black),
                 MaterialTheme.shapes.small
             )
             .padding(dimensionResource(R.dimen.padding_extra_small))
-            .background(Color.Gray),
     ) {
         Image(
             painter = painterResource(imageRes),
             contentDescription = null,
             modifier = Modifier
-                .height(dimensionResource(R.dimen.image_height))
-                .clip(MaterialTheme.shapes.small),
-
-
+                .height(dimensionResource(R.dimen.image_height)),
             contentScale = ContentScale.Crop
         )
     }
