@@ -1,5 +1,6 @@
 package com.example.a30daysapp
 
+import android.content.res.Configuration
 import android.media.Image
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -40,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
@@ -52,6 +54,10 @@ import com.example.a30daysapp.model.Day
 import com.example.a30daysapp.model.DaysRepository
 import com.example.a30daysapp.ui.theme.A30DaysAppTheme
 
+@Composable
+fun TopBar() {
+
+}
 @Composable
 fun DaysDisplayed(days: List<Day>, innerPadding: PaddingValues) {
     LazyColumn(
@@ -126,7 +132,8 @@ fun DayItemButton(dayDescRes: Int, expanded: Boolean, onClick: () -> Unit, modif
     ) {
         Icon(
             imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-            contentDescription = stringResource(R.string.expand_button_descrition)
+            contentDescription = stringResource(R.string.expand_button_descrition),
+            tint = MaterialTheme.colorScheme.primary
         )
     }
 }
@@ -146,7 +153,7 @@ fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier
             .border(
-                BorderStroke(dimensionResource(R.dimen.padding_extra_small), Color.Black),
+                BorderStroke(dimensionResource(R.dimen.padding_extra_small), MaterialTheme.colorScheme.primary),
                 MaterialTheme.shapes.small
             )
             .padding(dimensionResource(R.dimen.padding_extra_small))
@@ -170,3 +177,14 @@ fun A30DaysPreview() {
     }
 }
 
+@Preview (
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun A30DaysPreviewDark() {
+    A30DaysAppTheme {
+        DaysApp()
+        // DayItem(Day(R.string.title_day_1, R.string.desc_day_1, R.drawable.image_day_1), 1)
+    }
+}
