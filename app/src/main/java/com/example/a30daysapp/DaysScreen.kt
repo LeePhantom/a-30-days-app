@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,13 +26,22 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Card
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarDefaults.enterAlwaysScrollBehavior
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,12 +62,88 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.a30daysapp.model.Day
 import com.example.a30daysapp.model.DaysRepository
+import com.example.a30daysapp.model.MenuRepository
 import com.example.a30daysapp.ui.theme.A30DaysAppTheme
 
+// Top app bar code below
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar() {
+fun DaysTopBar(scrollBehavior: TopAppBarScrollBehavior, modifier: Modifier = Modifier) {
+    var menuExpanded by remember { mutableStateOf(false) }
+    val onClickMenu = { menuExpanded = !menuExpanded }
+    val onClickLogo = { menuExpanded = !menuExpanded }
 
+
+    CenterAlignedTopAppBar(
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+        ),
+        title = {
+            Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    MenuButton(menuExpanded, onClickMenu, modifier)
+                    TopBarTitle()
+                    LogoButton(onClickLogo, modifier)
+                }
+                if (menuExpanded) {
+                    MenuExpanded()
+                }
+            }
+
+        },
+        scrollBehavior = scrollBehavior,
+        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.top_bar_padding),)
+    )
 }
+
+@Composable
+fun MenuButton(menuExpanded: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(
+        onClick = onClick,
+        modifier = modifier
+    ) {
+        Icon(
+            imageVector = if (menuExpanded) Icons.Filled.Cancel else Icons.Filled.Menu,
+            contentDescription = stringResource(R.string.menu_button_content_desc),
+            modifier = modifier
+        )
+    }
+}
+
+@Composable
+fun TopBarTitle() {
+    Text(
+        text = stringResource(R.string.top_bar_title)
+    )
+}
+
+@Composable
+fun LogoButton(onClickLogo: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(
+        onClick = onClickLogo,
+        modifier = modifier
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_stacks),
+            contentDescription = null
+        )
+    }
+}
+
+@Composable
+fun MenuExpanded() {
+    MenuRepository.menuRepository.forEach { item ->
+        Text(text = stringResource(item))
+    }
+}
+
+// Below code for main app
 @Composable
 fun DaysDisplayed(days: List<Day>, innerPadding: PaddingValues) {
     LazyColumn(
@@ -82,12 +168,21 @@ fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
         modifier = Modifier
             .fillMaxWidth()
             .widthIn(max = 400.dp)
+            .padding(
+                start = dimensionResource(R.dimen.padding_small),
+                end = dimensionResource(R.dimen.padding_small),
+                bottom = dimensionResource(R.dimen.padding_small)
+            )
 
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .padding(dimensionResource(R.dimen.padding_large))
+                .padding(
+                    start = dimensionResource(R.dimen.padding_large),
+                    end = dimensionResource(R.dimen.padding_large),
+                    bottom = dimensionResource(R.dimen.padding_large)
+                )
         ) {
             DayTitleRow(day, dayNumber, expanded, onClick = { expanded = !expanded })
 
@@ -153,7 +248,10 @@ fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier
             .border(
-                BorderStroke(dimensionResource(R.dimen.padding_extra_small), MaterialTheme.colorScheme.primary),
+                BorderStroke(
+                    dimensionResource(R.dimen.padding_extra_small),
+                    MaterialTheme.colorScheme.primary
+                ),
                 MaterialTheme.shapes.small
             )
             .padding(dimensionResource(R.dimen.padding_extra_small))
