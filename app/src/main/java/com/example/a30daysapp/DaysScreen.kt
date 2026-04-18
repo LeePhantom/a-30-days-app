@@ -29,7 +29,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -63,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import com.example.a30daysapp.model.Day
 import com.example.a30daysapp.model.DaysRepository
 import com.example.a30daysapp.model.MenuRepository
+import com.example.a30daysapp.model.TimeEstimation
 import com.example.a30daysapp.ui.theme.A30DaysAppTheme
 
 // Top app bar code below
@@ -190,13 +193,13 @@ fun DayItem(day: Day, dayNumber: Int, modifier: Modifier = Modifier) {
                 visible = expanded,
                 enter = slideInVertically { with(density) { -40.dp.roundToPx() } }
             ) {
-                DayDescription(day.descRes)
+                DayDescription(day)
             }
             DayImage(day.imageRes)
         }
     }
 }
-
+// Creates row with day title and expand icon button
 @Composable
 fun DayTitleRow(
     day: Day,
@@ -219,6 +222,7 @@ fun DayTitleRow(
     }
 }
 
+// Creates expand button and changes icon UI depending whether expanded or not
 @Composable
 fun DayItemButton(dayDescRes: Int, expanded: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(
@@ -233,16 +237,43 @@ fun DayItemButton(dayDescRes: Int, expanded: Boolean, onClick: () -> Unit, modif
     }
 }
 
+// If description is expanded this text and estimated time is displayed
 @Composable
-fun DayDescription(dayDescRes: Int) {
-    Text(
-        text = stringResource(dayDescRes),
-        style = MaterialTheme.typography.bodyLarge,
-        modifier = Modifier
-            .padding(bottom = dimensionResource(R.dimen.padding_medium))
-    )
+fun DayDescription(day: Day) {
+    val timeEstimation = when (day.timeEstimation) {
+        TimeEstimation.TIME_SHORT -> "~15 min"
+        TimeEstimation.TIME_MEDIUM -> "~30 min"
+        else -> ">45 min"
+    }
+
+    Column() {
+        Text(
+            text = stringResource(day.descRes),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier
+                .padding(bottom = dimensionResource(R.dimen.padding_medium))
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = dimensionResource(R.dimen.padding_medium))
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Timer,
+                contentDescription = stringResource(R.string.estimated_time_icon_desc),
+                tint = MaterialTheme.colorScheme.secondary
+            )
+            Text(
+                text = timeEstimation,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.secondary
+            )
+        }
+    }
 }
 
+// Generates day image and it's border
 @Composable
 fun DayImage(imageRes: Int, modifier: Modifier = Modifier) {
     Box(
